@@ -72,8 +72,8 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 
 - **KEY-1 `Space` reads the whole comic:** it steps through the current page a screen at a time, then turns the page. Shift+`Space` steps backwards. [B] Status: forward done; backward is #111.
   - AC: on a page twice the screen height, `Space` scrolls once, then turns the page; Shift+`Space` at the top of page 3 shows the bottom of page 2.
-- **KEY-2 Arrow keys scroll the page.** Shift with an arrow scrolls to that edge. [B] Status: Up and Down scroll; Left and Right turn pages today. #111 makes Left and Right scroll.
-  - AC: Left and Right scroll a page wider than the window and do not turn the page.
+- **KEY-2 Up and Down scroll the page; Left and Right turn to the previous and next page.** In the original, all four arrows scrolled [B]. The clone keeps Left and Right as page turns, always, with no scroll-first step [D: Josh's choice]. Sideways scrolling stays on `e` and `s`, and Shift with an arrow still scrolls to that edge. Status: done; Shift is #111.
+  - AC: Right on a page wider than the window turns the page at once; `s` scrolls it sideways.
 - **KEY-3 `Page Down` and `Page Up` turn one page; with Shift, two pages.** [B] Status: one page done; Shift is #111.
 - **KEY-4 `Home` and `End` go to the first and last page.** [B] Status: done.
 - **KEY-5 `e`, `o`, `u` and `s` scroll left, up, down and right.** [B] Status: #111.
@@ -114,9 +114,9 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 
 ## 7. Colour
 
-- **COLOR-1 Colour balance, on by default,** stretches each page so its lightest point is white and darkest is black, ignoring the 5 most extreme pixels in 1000. [B] Status: #92.
+- **COLOR-1 Colour balance, off by default** (on in the original [B]; off in the clone [D: it was made for yellowed scans, and today's clean digital releases don't need it]), stretches each page so its lightest point is white and darkest is black, ignoring the 5 most extreme pixels in 1000. [B] Status: #92.
 - **COLOR-2 Gamma correction, off by default,** value 2.2 when on (range 0.01 to 7.00). [B] Status: #92.
-- **COLOR-3 Yellow reduction, on by default,** raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
+- **COLOR-3 Yellow reduction, off by default** (on in the original [B]; off in the clone [D: same reason as COLOR-1]), raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
   - AC: a heavily yellowed test page gains no orange patches.
 - **COLOR-4 Left out:** a hidden, experimental edge-whitening option and a colour-inspector window [D: experimental or debugging only].
 
@@ -137,7 +137,18 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 - **SET-2 Every setting is saved between runs,** with the first-run values listed in this spec. [B] Status: #106.
 - **SET-3 Save Page** puts the current page on the clipboard or in an image file whose extension matches its format. [B] Status: #115.
 
-## 11. Open questions
+## 11. Deliberate differences from the original
+
+These are choices, not bugs. Do not change them back to match the original.
+
+- Left and Right always turn pages (KEY-2).
+- Colour balance and yellow reduction start off (COLOR-1, COLOR-3).
+- Pages sort in natural order (FILE-4).
+- Extra keys: `n` loads the next comic, `q` and `Esc` quit (`Esc` closes an open dialog or picker first), `F2` opens settings. None of them is used by the original's key map.
+- The system file dialog only; no plain-dialog setting (FILE-6).
+- Left out: edge whitening and the colour inspector (COLOR-4), the laptop file buffer and the tablet arrow-key mode (PERF-3).
+
+## 12. Open questions
 
 - **Q1** What the page number overlay showed (page only, or page of total). The clone shows `page / total`.
 - **Q2** What the original showed when a checksum did not match. The clone shows a short notice naming the file (#109).
