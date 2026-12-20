@@ -16,7 +16,9 @@ Source marks:
 - **[W:x]** from a written source listed at the end.
 - **[P]** from this project's notes (`docs/PARITY.md`).
 - **[U]** unconfirmed.
-- **[D]** a deliberate difference in the clone, with the reason.
+- **[A]** an addition in the clone. It adds to the original and changes nothing the original did.
+
+The clone follows the original wherever they differ.
 
 Status: **done** means cdisplayagain does it today. An issue number means the work is planned there.
 
@@ -38,7 +40,7 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
   - AC: resting the pointer on a settings control shows its tip; with tips off, none shows.
 - **WIN-7 `F1` opens help for what is on screen.** [B] Status: help dialog done; help per screen is open (low priority).
   - AC: `F1` opens help; `F1` in the settings dialog opens help on settings.
-- **WIN-8 `M` minimises, `X` quits.** [B] Status: done. `Esc` and `q` also quit in the clone [D: existing users rely on them; `Esc` first closes any open dialog or picker].
+- **WIN-8 `M` minimises, `X` quits.** [B] Status: done. `Esc` and `q` also quit in the clone [A]; `Esc` first closes any open dialog or picker, as in the original.
   - AC: `M` minimises; `X` quits after saving the reading position.
 - **WIN-9 `F5` redraws the current page from its source image.** [B] Status: #111.
 - **WIN-10 Page number overlay** at the bottom right after each page turn, hidden after 3 seconds. [B: a page label and a 3-second timer on the main screen; its exact text is U] Status: #113 (also fixes #58).
@@ -53,11 +55,11 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
   - AC: a fixture of each type opens and pages; no extracted files remain on disk after close.
 - **FILE-3 The program never changes the comic files.** It saves only its own settings. [B] Status: done; settings file is #106.
   - AC: file checksums are unchanged after reading.
-- **FILE-4 Pages are sorted by name.** [B: plain alphabetical] Status: done with natural order [D: `2` sorts before `10`, so unpadded names read in the right order; padded names give the same order either way].
-  - AC: `p2.jpg`, `p10.jpg`, `p1.jpg` show as `p1`, `p2`, `p10`.
+- **FILE-4 Pages are sorted in plain alphabetical order by name.** [B] Whether capital letters sort with lower case is [U]; the clone ignores case, as Windows file lists did. Status: cdisplayagain sorts in natural order today; #118 changes it.
+  - AC: `p2.jpg`, `p10.jpg`, `p1.jpg` show as `p1`, `p10`, `p2`.
 - **FILE-5 Info files (`.nfo`, `.txt`) show over the first page,** on by default, and a double-click or any key dismisses them without turning the page. The info text's font and colours can be set. [B] Status: display done; the setting and font are #113.
   - AC: an archive with `info.nfo` shows its text over page 1; any key removes it and page 1 stays.
-- **FILE-6 `L` opens the load dialog.** It lists only files the program can open, preselects every page file in the folder, allows multi-select, and accepts archives directly. [B] Status: dialog done; folder preselection [U] for the clone. The original also had a setting for a plainer dialog [D: the clone uses the system dialog only, so that setting is left out].
+- **FILE-6 `L` opens the load dialog.** It lists only files the program can open, preselects every page file in the folder, allows multi-select, and accepts archives directly. [B] Status: dialog done; folder preselection [U] for the clone. The original also had a setting for a plainer dialog. The clone uses the system dialog, which already is the plain one, so that setting has nothing to switch; it is listed in section 11.
   - AC: `L` opens the dialog; picking a folder's images opens them as one comic in name order.
 - **FILE-7 Drag files or archives onto the window to open them.** [B] Status: #105.
 - **FILE-8 Opening a comic file from the file manager starts the app with it loaded,** through associations for `.cbz`, `.cbr`, `.cbt` and `.cba`. [B] Status: done on macOS; Windows is #103.
@@ -72,8 +74,8 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 
 - **KEY-1 `Space` reads the whole comic:** it steps through the current page a screen at a time, then turns the page. Shift+`Space` steps backwards. [B] Status: forward done; backward is #111.
   - AC: on a page twice the screen height, `Space` scrolls once, then turns the page; Shift+`Space` at the top of page 3 shows the bottom of page 2.
-- **KEY-2 Up and Down scroll the page; Left and Right turn to the previous and next page.** In the original, all four arrows scrolled [B]. The clone keeps Left and Right as page turns, always, with no scroll-first step [D: Josh's choice]. Sideways scrolling stays on `e` and `s`, and Shift with an arrow still scrolls to that edge. Status: done; Shift is #111.
-  - AC: Right on a page wider than the window turns the page at once; `s` scrolls it sideways.
+- **KEY-2 Arrow keys scroll the page in that direction,** Left and Right included. Shift with an arrow scrolls to that edge. [B] Status: Up and Down scroll; Left and Right turn pages today. #111 makes Left and Right scroll.
+  - AC: Left and Right scroll a page wider than the window and do not turn the page.
 - **KEY-3 `Page Down` and `Page Up` turn one page; with Shift, two pages.** [B] Status: one page done; Shift is #111.
 - **KEY-4 `Home` and `End` go to the first and last page.** [B] Status: done.
 - **KEY-5 `e`, `o`, `u` and `s` scroll left, up, down and right.** [B] Status: #111.
@@ -109,23 +111,23 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
   - AC: with only forward-two on, `Page Down` moves 2 and `Page Up` moves 1.
 - **SIZE-4 Manga order** (off by default): in two-page mode the lower page is on the right, and a large page starts at its top right. Page order is unchanged. [B] Status: #114.
 - **SIZE-5 Rotate.** From the popup menu, This Page or All Pages, each Normal, Left, Right or Upside Down, reset on the next load. Saved settings rotate every page left or right. Scrolling follows the rotation by default. [B] Status: #107.
-- **SIZE-6 Zoom.** With zooming on, a magnifier follows the pointer on a page that fits the screen (hidden at the screen edge), and on a larger page the zoom action shows the whole page. [B] Status: #117. Free zoom keys are a clone addition in #91 [D].
+- **SIZE-6 Zoom.** With zooming on, a magnifier follows the pointer on a page that fits the screen (hidden at the screen edge), and on a larger page the zoom action shows the whole page. [B] Status: #117. Free zoom keys are an addition in #91 [A].
 - **SIZE-7 Resizing quality** matches the Lanczos quality of the current app. [W:B] Status: done.
 
 ## 7. Colour
 
-- **COLOR-1 Colour balance, off by default** (on in the original [B]; off in the clone [D: it was made for yellowed scans, and today's clean digital releases don't need it]), stretches each page so its lightest point is white and darkest is black, ignoring the 5 most extreme pixels in 1000. [B] Status: #92.
+- **COLOR-1 Colour balance, on by default,** stretches each page so its lightest point is white and darkest is black, ignoring the 5 most extreme pixels in 1000. [B] Status: #92.
 - **COLOR-2 Gamma correction, off by default,** value 2.2 when on (range 0.01 to 7.00). [B] Status: #92.
-- **COLOR-3 Yellow reduction, off by default** (on in the original [B]; off in the clone [D: same reason as COLOR-1]), raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
+- **COLOR-3 Yellow reduction, on by default,** raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
   - AC: a heavily yellowed test page gains no orange patches.
-- **COLOR-4 Left out:** a hidden, experimental edge-whitening option and a colour-inspector window [D: experimental or debugging only].
+- **COLOR-4 Edge whitening and a colour-inspector window.** The original had a hidden, experimental option that whitens page edges and speech balloons (shown with Ctrl+Shift+`Z`), and a window showing the colour value under the pointer (Ctrl+Shift+`C`). [B] Status: no issue yet; see section 11.
 
 ## 8. Performance and memory
 
 - **PERF-1 Page buffer: 3 pages by default** (two ahead and one behind), range 1 to 8. [B] Status: #92 and #96.
   - AC: with a buffer of N, N pages around the current one are prepared.
 - **PERF-2 Thumbnails are made in the background as soon as a comic loads,** on by default. [B] Status: #104.
-- **PERF-3 Left out:** the file pre-load buffer for laptop batteries and the tablet arrow-key mode [D: no longer useful].
+- **PERF-3 File buffer and tablet arrow keys.** A setting (off by default) pre-loads up to 100 files into memory to save laptop battery, and another (off by default) gives the arrow keys tablet functions: step through the page, step back, popup menu and load next. [B] Status: no issue yet; see section 11.
 
 ## 9. Slideshow
 
@@ -137,16 +139,14 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 - **SET-2 Every setting is saved between runs,** with the first-run values listed in this spec. [B] Status: #106.
 - **SET-3 Save Page** puts the current page on the clipboard or in an image file whose extension matches its format. [B] Status: #115.
 
-## 11. Deliberate differences from the original
+## 11. Additions and items not yet planned
 
-These are choices, not bugs. Do not change them back to match the original.
+Additions [A], which change nothing the original did:
 
-- Left and Right always turn pages (KEY-2).
-- Colour balance and yellow reduction start off (COLOR-1, COLOR-3).
-- Pages sort in natural order (FILE-4).
-- Extra keys: `n` loads the next comic, `q` and `Esc` quit (`Esc` closes an open dialog or picker first), `F2` opens settings. None of them is used by the original's key map.
-- The system file dialog only; no plain-dialog setting (FILE-6).
-- Left out: edge whitening and the colour inspector (COLOR-4), the laptop file buffer and the tablet arrow-key mode (PERF-3).
+- Extra keys: `n` loads the next comic, `q` and `Esc` quit, `F2` opens settings. None of them is used by the original's key map.
+- More page formats (WEBP, TIFF), manual zoom keys (#91), and a wider slideshow speed range (#108).
+
+In the original, with no issue yet (lowest priority): edge whitening and the colour inspector (COLOR-4), the file buffer and tablet arrow keys (PERF-3), and the plain-dialog setting (FILE-6).
 
 ## 12. Open questions
 
