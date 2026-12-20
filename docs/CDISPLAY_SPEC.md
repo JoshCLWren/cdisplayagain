@@ -120,6 +120,10 @@ Keys: a letter alone is a main action, Shift gives a second related action, Ctrl
 - **COLOR-2 Gamma correction, off by default,** value 2.2 when on (range 0.01 to 7.00). [B] Status: #92.
 - **COLOR-3 Yellow reduction, on by default,** raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
   - AC: a heavily yellowed test page gains no orange patches.
+- **COLOR-5 Both only change old, yellowed scans.** The original already had a check for this: yellow reduction is skipped on a page that has plenty of white, and colour balance does nothing to a page that already runs from black to white. [B] The clone makes this a firm rule: each page is first checked for signs of an aged scan (no true-white paper, a yellow cast). A page that fails the check is shown exactly as decoded. Status: #92.
+  - AC: a yellowed-paper test page comes out with whiter paper and no yellow cast.
+  - AC: a clean modern digital page comes out unchanged, pixel for pixel, with both settings on.
+  - AC: a heavily yellowed test page gains no orange patches.
 - **COLOR-4 Edge whitening and a colour-inspector window.** The original had a hidden, experimental option that whitens page edges and speech balloons (shown with Ctrl+Shift+`Z`), and a window showing the colour value under the pointer (Ctrl+Shift+`C`). [B] Status: no issue yet; see section 11.
 
 ## 8. Performance and memory
