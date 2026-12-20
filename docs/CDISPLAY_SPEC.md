@@ -1,152 +1,153 @@
 # CDisplay behavior spec
 
-This file describes how the original CDisplay 1.8.1 (David Ayton, Windows, last release 2004) behaves, so cdisplayagain can match it. It describes behavior only. It holds no code, text, images or other material from the original program.
+This file describes how the original CDisplay 1.8.1 (David Ayton, Windows, 2004) behaves, so cdisplayagain can match it. It describes behavior only, in our own words. It holds no code, text, images or other material from the original program.
+
+## How this was studied
+
+The original installer (MD5 `9979f29947c17f346297a3c78214e054`) was unpacked without running it. The behavior below comes from its menus, dialogs and settings screen (form resources), its help file, its readme, its saved-setting names and the first-run default for each setting. Disassembly was used only to read those defaults.
 
 ## How to read this spec
 
-Each item has an ID, the behavior, where the behavior comes from, cdisplayagain's status, and acceptance criteria (AC) that a test can check.
+Each item has an ID, the behavior, where it comes from, cdisplayagain's status and acceptance criteria (AC) that a test can check.
 
 Source marks:
 
-- **[B]** confirmed from the original program's resources (help file, key table, menus, dialogs, defaults). None yet: the installer could not be downloaded from this environment. This mark gets filled in when it is studied.
-- **[W]** confirmed by a written source listed at the end. The letter after it names the source.
-- **[P]** from this project's own notes (`docs/PARITY.md`), written from memory of using the original.
-- **[U]** unconfirmed. Do not build it to match the original until it is confirmed.
+- **[B]** confirmed from the original program (menus, dialogs, help file, defaults).
+- **[W:x]** from a written source listed at the end.
+- **[P]** from this project's notes (`docs/PARITY.md`).
+- **[U]** unconfirmed.
+- **[D]** a deliberate difference in the clone, with the reason.
 
 Status: **done** means cdisplayagain does it today. An issue number means the work is planned there.
 
+Keys: a letter alone is a main action, Shift gives a second related action, Ctrl changes a setting, and Ctrl+Shift changes a second related setting. [B] Letter keys work in either case unless Shift is named.
+
 ## 1. Window and screen
 
-- **WIN-1 No window chrome.** There is no toolbar and no menu bar. The page fills the screen. Menus appear only from the right mouse button. [W:A] [P] Status: done (Tk). Qt rule in #97.
+- **WIN-1 No window chrome.** No title bar, menu bar, toolbar or status bar. The page fills the screen. Commands come from keys or from a popup menu that opens only on a right-click or `F10`. [B] Status: done (Tk); Qt rule in #97.
   - AC: after start, no menu bar, toolbar or status bar exists, and the page view fills the window.
-- **WIN-2 Starts full screen.** [P] [W:A says the program fills the whole screen] Status: done.
-  - AC: on start with no saved setting, the window is full screen.
-- **WIN-3 `W` toggles full screen and windowed mode, and the choice is kept for the next run.** [W:D] Status: toggle done; keeping it is #106.
-  - AC: press `W`, quit, start again: the window mode is the one in use at quit.
-- **WIN-4 The mouse pointer is hidden in full screen.** [P] Status: done.
-  - AC: in full screen the cursor is hidden; in windowed mode it shows.
-- **WIN-5 Small cursor setting.** [W:D] Status: setting exists (`set_small_cursor`); its exact look in the original is [U].
-  - AC: with the setting on, the pointer uses a small cursor shape.
-- **WIN-6 Background colour setting.** Users set it to black. [W:D] Default value [U]. Status: done.
-  - AC: the area around the page uses the chosen colour, and the colour is kept between runs (#106).
-- **WIN-7 Popup hints on the settings screen,** shown when the pointer rests on a control, and a setting to turn them off ("Disable hints"). [W:A, W:D] Status: #92.
-  - AC: resting the pointer on a settings control shows its hint; with hints disabled, none shows.
-- **WIN-8 `F1` shows help for what is on screen (context-sensitive).** [W:A] Status: help dialog done; context sensitivity [U].
-  - AC: `F1` opens help; `F1` inside the settings dialog opens help for settings.
-- **WIN-9 `m` minimises.** [W:A] Status: done.
-  - AC: `m` minimises the window.
-- **WIN-10 `x` and `Esc` exit.** [W:A, W:F, W:D] Status: done.
-  - AC: `x` or `Esc` quits after saving the resume position.
+- **WIN-2 Starts full screen.** Windowed mode is off on first run. [B] Status: done.
+  - AC: on a first run, the window is full screen.
+- **WIN-3 `W` toggles full screen and windowed mode.** The mode, and the windowed position and size, are kept for the next run. [B] Status: toggle done; keeping it is #106.
+  - AC: press `W`, move the window, quit, start again: the window opens windowed at the same place and size.
+- **WIN-4 Small cursor, on by default.** The pointer is reduced to a dot so it does not distract. Ctrl+`C` toggles it. [B] Status: cdisplayagain hides the pointer in full screen; the small cursor is #111 and #106.
+  - AC: with the setting on, the pointer is a small dot; with it off, the normal arrow shows.
+- **WIN-5 Background colour:** automatic (default), black, white, grey, or a custom colour. It fills the screen around the page. [B] Status: done; the automatic choice and saving it are #106.
+  - AC: each choice paints the area around a small page in that colour.
+- **WIN-6 Tooltips on every control, on by default, with a setting to turn them off.** [B] Status: #92.
+  - AC: resting the pointer on a settings control shows its tip; with tips off, none shows.
+- **WIN-7 `F1` opens help for what is on screen.** [B] Status: help dialog done; help per screen is open (low priority).
+  - AC: `F1` opens help; `F1` in the settings dialog opens help on settings.
+- **WIN-8 `M` minimises, `X` quits.** [B] Status: done. `Esc` and `q` also quit in the clone [D: existing users rely on them; `Esc` first closes any open dialog or picker].
+  - AC: `M` minimises; `X` quits after saving the reading position.
+- **WIN-9 `F5` redraws the current page from its source image.** [B] Status: #111.
+- **WIN-10 Page number overlay** at the bottom right after each page turn, hidden after 3 seconds. [B: a page label and a 3-second timer on the main screen; its exact text is U] Status: #113 (also fixes #58).
+  - AC: the overlay shows after a page turn, is readable on white and black pages, and is gone after 3 seconds.
+- **WIN-11 `I` shows the page's details** (file name and size) at the bottom left for a few seconds. Ctrl+`I` makes this happen on every page turn (off by default). [B] Status: #113.
 
 ## 2. Files and loading
 
-- **FILE-1 Page images: JPEG, PNG and static GIF,** in folders or archives. [W:A, W:B] Status: done, plus WEBP, BMP and TIFF.
-  - AC: each of these formats shows as a page; an animated GIF shows its first frame.
-- **FILE-2 Archives: ZIP, RAR, ACE and TAR, with the comic names `.cbz`, `.cbr`, `.cba` and `.cbt`.** Pages are read without unpacking the archive to disk. [W:A, W:B, W:E, W:F] Status: ZIP, RAR, TAR done; `.cbt`, `.cba` and `.ace` are #86.
-  - AC: a fixture of each type opens and pages; the disk holds no extracted files after close.
-- **FILE-3 Pages show in alphabetical order.** [W:A, W:B] Status: done (natural sort; see open question Q5).
-  - AC: pages named `a.jpg`, `b.jpg`, `c.jpg` show in that order.
-- **FILE-4 `.nfo` and `.txt` files show first, at the same time as the first page, and a double-click or any key dismisses them.** [W:A] Status: done.
-  - AC: an archive with `info.nfo` shows its text over the first page; any key removes it without turning the page.
-- **FILE-5 Load dialog (`L`, or Load Files in the right-click menu).** All files in the chosen folder are preselected; the user can pick pages with click, Shift-click and Ctrl+A; an archive can be picked directly. [W:A, W:F] Status: dialog done; folder preselection [U] for cdisplayagain.
-  - AC: `L` opens the dialog; picking a folder's images opens them as one comic in name order.
-- **FILE-6 Drag a comic file onto the window to open it.** [W:F] Status: #105.
-  - AC: dropping a fixture comic opens it.
-- **FILE-7 Opening a comic file from the desktop starts the app with it loaded,** through file associations for `.cbz` and `.cbr`. [W:B, W:F] Status: done on macOS; Windows is #103.
-  - AC: the app started with a file path opens that file.
-- **FILE-8 Load next files and load previous files** open the next or previous comic in the same folder (right-click menu). [W:F] Status: done (`n` and `p` today). Key in the original [U]; #104 moves previous comic to `b`.
-  - AC: with `a.cbz`, `b.cbz` and `c.cbz` in a folder and `b.cbz` open, next opens `c.cbz` and previous opens `a.cbz`.
-- **FILE-9 `R` resumes reading:** with no comic loaded, it opens the last comic at its last page. It does nothing when a comic is loaded. [W:F] Status: #105. cdisplayagain already resumes each file at its saved page [P].
-  - AC: open comic A, go to page 5, quit, start empty, press `R`: comic A opens at page 5.
-- **FILE-10 The program never writes to comic files.** It keeps its settings in the Windows registry. [W:B] Status: done (settings file is #106).
+- **FILE-1 Page images: JPEG, PNG, static GIF and BMP.** [B] Status: done, plus WEBP and TIFF.
+  - AC: each format shows as a page; an animated GIF shows its first frame.
+- **FILE-2 Archives: ZIP, RAR, ACE and TAR, also named `.cbz`, `.cbr`, `.cba` and `.cbt`.** Pages are read without unpacking the archive to disk. [B] Status: ZIP, RAR, TAR done; `.cbt`, `.cba` and `.ace` are #86.
+  - AC: a fixture of each type opens and pages; no extracted files remain on disk after close.
+- **FILE-3 The program never changes the comic files.** It saves only its own settings. [B] Status: done; settings file is #106.
   - AC: file checksums are unchanged after reading.
-- **FILE-11 `.sfv` checksum files are recognised.** [U: one weak source and project notes only] Status: #109, which waits on confirmation.
-  - AC: see #109.
+- **FILE-4 Pages are sorted by name.** [B: plain alphabetical] Status: done with natural order [D: `2` sorts before `10`, so unpadded names read in the right order; padded names give the same order either way].
+  - AC: `p2.jpg`, `p10.jpg`, `p1.jpg` show as `p1`, `p2`, `p10`.
+- **FILE-5 Info files (`.nfo`, `.txt`) show over the first page,** on by default, and a double-click or any key dismisses them without turning the page. The info text's font and colours can be set. [B] Status: display done; the setting and font are #113.
+  - AC: an archive with `info.nfo` shows its text over page 1; any key removes it and page 1 stays.
+- **FILE-6 `L` opens the load dialog.** It lists only files the program can open, preselects every page file in the folder, allows multi-select, and accepts archives directly. [B] Status: dialog done; folder preselection [U] for the clone. The original also had a setting for a plainer dialog [D: the clone uses the system dialog only, so that setting is left out].
+  - AC: `L` opens the dialog; picking a folder's images opens them as one comic in name order.
+- **FILE-7 Drag files or archives onto the window to open them.** [B] Status: #105.
+- **FILE-8 Opening a comic file from the file manager starts the app with it loaded,** through associations for `.cbz`, `.cbr`, `.cbt` and `.cba`. [B] Status: done on macOS; Windows is #103.
+- **FILE-9 Shift+`L` loads the next comic, Shift+`K` the previous one:** the next archive by name, or the next folder of images, in the folder tree. [B] Status: done on `n` and `p`; moving to the original keys is #104 and #111 (`n` stays as an extra key).
+  - AC: with `a.cbz`, `b.cbz` and `c.cbz` in a folder and `b.cbz` open, Shift+`L` opens `c.cbz` and Shift+`K` opens `a.cbz`.
+- **FILE-10 `R` resumes reading:** on close the program remembers the loaded files and page; `R` reloads them at that page. [B] Status: #105.
+  - AC: open comic A, go to page 5, quit, start, press `R`: comic A opens at page 5.
+- **FILE-11 Checksum files (`.sfv`, `.md5`, `.par`) are used when present** to check each file as it loads and that none is missing. [B] What the original showed on a mismatch [U]. Status: #109.
+- **FILE-12 Recent folders, favourite folders and bookmarks.** Recent folders are remembered (a setting, off by default, drops the last folder level). Twelve favourite folders open the load dialog on Shift+`F1` to Shift+`F12`. Bookmarks save a comic and page; Shift+`B` saves to the newest slot and drops the oldest. A manage dialog edits favourites and clears history. [B] Status: #116.
 
 ## 3. Keyboard
 
-- **KEY-1 `Space` reads the whole comic:** it scrolls through the current page in screen-sized steps, then turns the page. [W:A, W:F] Status: done.
-  - AC: on a page twice the screen height, `Space` scrolls once, then the next `Space` turns the page.
-- **KEY-2 Arrow keys scroll the page in any direction.** [W:F, W:C] Status: Up and Down scroll; Left and Right turn pages. See open question Q1.
-  - AC (original): Left and Right scroll a page that is wider than the screen.
-- **KEY-3 `Page Down` and `Page Up` turn to the next and previous page.** [W:A, W:F, W:C] Status: done.
-  - AC: `Page Down` on page 3 shows page 4.
-- **KEY-4 `Home` and `End` go to the first and last page.** [W:F] Status: done.
-  - AC: `End` shows the last page; `Home` shows the first.
-- **KEY-5 `P` shows thumbnails of every page; clicking one goes to it.** [W:F, W:G] Status: #104.
-  - AC: see #104.
-- **KEY-6 `L` opens the load dialog.** [W:F] Status: done.
-- **KEY-7 `R` resumes reading.** See FILE-9.
-- **KEY-8 Go To Page takes a typed page number, confirmed with `Enter`.** [W:D] Key that opens it [U]. Status: #90.
-  - AC: open Go To Page, type `12`, press `Enter`: page 12 shows.
-- **KEY-9 `F2` opens the settings dialog; `q` also quits.** [P] Key in the original [U]. Status: done.
+- **KEY-1 `Space` reads the whole comic:** it steps through the current page a screen at a time, then turns the page. Shift+`Space` steps backwards. [B] Status: forward done; backward is #111.
+  - AC: on a page twice the screen height, `Space` scrolls once, then turns the page; Shift+`Space` at the top of page 3 shows the bottom of page 2.
+- **KEY-2 Arrow keys scroll the page.** Shift with an arrow scrolls to that edge. [B] Status: Up and Down scroll; Left and Right turn pages today. #111 makes Left and Right scroll.
+  - AC: Left and Right scroll a page wider than the window and do not turn the page.
+- **KEY-3 `Page Down` and `Page Up` turn one page; with Shift, two pages.** [B] Status: one page done; Shift is #111.
+- **KEY-4 `Home` and `End` go to the first and last page.** [B] Status: done.
+- **KEY-5 `e`, `o`, `u` and `s` scroll left, up, down and right.** [B] Status: #111.
+- **KEY-6 `P` opens a thumbnail page picker;** a click goes to that page; `Esc` cancels. [B] Status: #104.
+- **KEY-7 Shift+`P` opens a Go To Page slider** where the page number can also be typed. [B] Status: #90.
+  - AC: Shift+`P`, type `12`, `Enter`: page 12 shows.
+- **KEY-8 `C` opens the settings dialog.** [B] Status: #111 (`F2` stays as an extra key).
+- **KEY-9 `F10` opens the popup menu.** [B] Status: #111.
+- **KEY-10 `A` starts and stops the slideshow; number-pad `+` and `-` change its speed.** [B] Status: #108.
+- **KEY-11 `Z` turns zoom on or off for the current page.** [B] Status: #117.
+- **KEY-12 Ctrl keys toggle settings:** Ctrl+`F`, `W` and `H` fit screen, width and height, and with Shift the "only when too big" versions; Ctrl+`S` fixed height; Ctrl+`T` two pages; Ctrl+`L` and `R` rotate; Ctrl+Shift+`L` or `R` makes scrolling follow the rotation; Ctrl+`B` colour balance; Ctrl+`G` gamma; Ctrl+`Y` yellow reduction; Ctrl+`I` page details; Ctrl+`C` small cursor; Ctrl+`Z` zooming; Ctrl+`J` manga order. [B] The help file lists Ctrl+`M` for manga order and the settings screen lists Ctrl+`J`; the clone takes both. Status: #111.
+  - AC: each key changes the setting as the settings dialog would, and the change is saved.
 
 ## 4. Mouse
 
-- **MOUSE-1 Right-click anywhere opens the popup menu.** [W:A, W:F] Status: done.
-  - AC: a right-click shows the menu at the pointer; Escape closes it.
-- **MOUSE-2 Left-drag pans the page.** [W:A, W:F] Status: done.
-  - AC: dragging up on a tall page scrolls it down by the drag distance.
-- **MOUSE-3 The wheel scrolls the page, then moves on to the next pages.** [W:A, W:F] Status: done (trackpad handling is #100).
-  - AC: on a tall page, wheel-down scrolls first, and at the bottom the next wheel-down turns the page.
-- **MOUSE-4 Double-click on the right side goes to the next page; on the left side, to the previous page.** [W:F] Status: #105.
-  - AC: double-clicks at 75% and 25% of the width turn the page forward and back.
-- **MOUSE-5 Mouse buttons can be assigned actions in the settings,** for example the middle button to Go To Page. [W:D, W:G] Full action list [U]. Status: #90.
-  - AC: set the middle button to Go To Page; a middle-click opens Go To Page.
+- **MOUSE-1 Every button has an action for a single, double and triple click,** and the wheel and plain pointer movement have actions too. [B] Status: #112.
+- **MOUSE-2 Actions:** drag, next page, previous page, skip ahead two pages, next or previous by which half was clicked, zoom while held, swap the wheel's axis while held, follow the pointer, popup menu, step through the page, step back, load files, load next files, minimise, Go To Page slider, thumbnails, scroll, none. Drag, zoom and wheel-axis only on a single click; follow only on pointer movement; scroll only on the wheel; the popup only on the right button. [B] Status: #112.
+- **MOUSE-3 Defaults:** left drags on a single click and goes to the next or previous page on a double click; middle swaps the wheel's axis while held; right opens the popup menu; the wheel scrolls the page and moves on to the next or previous page at the end; pointer movement zooms when zooming is on. Nothing else is set. [B: first-run values; their mapping to action names is read from the help file's description of the defaults] Status: drag, wheel and right-click done; the rest is #105 and #112.
+  - AC: a left double click at 75% of the width goes forward and at 25% goes back.
+- **MOUSE-4 A click fires at once when nothing is set for the next click count;** it waits for the double-click time only when a double or triple click has an action. [B] Status: #112.
 
 ## 5. Popup menu
 
-- **MENU-1 Items:** Load Files, Resume Reading, Load Next Files, Load Previous Files [W:F], Minimise and Exit [W:A]. Settings in the menu [P]. Exact order and any other items [U]. Status: Load files, Next comic, Previous comic, Configuration, Minimize, Quit are done; Resume Reading is #105.
-  - AC: the menu lists each item, and each does what its key does.
+- **MENU-1 Items, in order:** Load Files; Load Next Files; Load Previous Files; Resume Reading; a Favourites, Bookmarks and History submenu; Exit, Minimise, Windowed Mode; a Page Movement submenu (next, previous, first, last, thumbnails, slider, slideshow); Configure; a Rotate submenu; a Save Page submenu; Help and About. Each item shows its key. [B] Status: load, next, previous, settings, minimise and quit done; the rest come with their issues.
+  - AC: the menu lists each item in this order, and each does what its key does.
 
 ## 6. Page sizing and layout
 
-- **SIZE-1 Sizing modes:** no resizing, fit to screen, fit to width, fit to width only when the page is wider than the screen, and a fixed height. [W:B] Default [U]. Status: fit to screen done; the rest is #91.
-  - AC: see #91.
-- **SIZE-2 Two pages side by side** ("Display two pages"). [W:B, W:D, W:G] Status: #89.
-- **SIZE-3 Forward two pages and backward two pages are separate settings.** [W:D] Status: #89.
-  - AC: with only forward-two on, Page Down moves 2 and Page Up moves 1.
-- **SIZE-4 In two-page mode, jumping to an even page keeps spreads aligned.** [W:D] Status: #89.
-- **SIZE-5 Resizing uses Lanczos quality.** [W:B] Status: done.
-- **SIZE-6 Zooming setting.** [W:D] What it does [U]. Status: #91.
-- **SIZE-7 Rotate a page.** [W:G] Key [U]. Status: #107.
+- **SIZE-1 Sizing modes:** fit screen, fit screen only when too big, fit width, fit width only when too wide, fit height, fit height only when too tall, fixed height, and none (own size). All keep the page's proportions. Turning one on turns off conflicting ones. [B] Status: fit screen done; the rest is #91.
+- **SIZE-2 Default: fit width only when too wide, with fit width skipped for double-width pages.** Fixed height defaults to 1200 pixels (range 1 to 4096). [B] Status: #91 and #106.
+  - AC: on first run, a page narrower than the window shows at its own size, a wider page fits the width, and a double-width spread is not shrunk to the width.
+- **SIZE-3 Two pages side by side** (Ctrl+`T`, off by default). Forward two and back two are separate settings, both off. [B] Status: #89.
+  - AC: with only forward-two on, `Page Down` moves 2 and `Page Up` moves 1.
+- **SIZE-4 Manga order** (off by default): in two-page mode the lower page is on the right, and a large page starts at its top right. Page order is unchanged. [B] Status: #114.
+- **SIZE-5 Rotate.** From the popup menu, This Page or All Pages, each Normal, Left, Right or Upside Down, reset on the next load. Saved settings rotate every page left or right. Scrolling follows the rotation by default. [B] Status: #107.
+- **SIZE-6 Zoom.** With zooming on, a magnifier follows the pointer on a page that fits the screen (hidden at the screen edge), and on a larger page the zoom action shows the whole page. [B] Status: #117. Free zoom keys are a clone addition in #91 [D].
+- **SIZE-7 Resizing quality** matches the Lanczos quality of the current app. [W:B] Status: done.
 
 ## 7. Colour
 
-- **COLOR-1 Automatic colour balance.** [W:B, W:C, W:D] Status: #92.
-- **COLOR-2 Yellow reduction for aged scans, separate from colour balance.** [W:B, W:D] The original could leave orange blotches on heavily yellowed pages [W:A]; the clone should not. Status: #92.
+- **COLOR-1 Colour balance, on by default,** stretches each page so its lightest point is white and darkest is black, ignoring the 5 most extreme pixels in 1000. [B] Status: #92.
+- **COLOR-2 Gamma correction, off by default,** value 2.2 when on (range 0.01 to 7.00). [B] Status: #92.
+- **COLOR-3 Yellow reduction, on by default,** raises blue (by 20) and green (by 10) in pale-yellow pixels, using thresholds red 235, green 220, blue 127. It is skipped on pages that already have plenty of white. It runs after colour balance. [B] The original could leave orange patches on heavily yellowed pages [W:A]; the clone must not. Status: #92.
   - AC: a heavily yellowed test page gains no orange patches.
+- **COLOR-4 Left out:** a hidden, experimental edge-whitening option and a colour-inspector window [D: experimental or debugging only].
 
 ## 8. Performance and memory
 
-- **PERF-1 Page buffer setting:** how many pages are prepared ahead. One user set 8. [W:D] Default and range [U]. Status: #92 and #96.
+- **PERF-1 Page buffer: 3 pages by default** (two ahead and one behind), range 1 to 8. [B] Status: #92 and #96.
   - AC: with a buffer of N, N pages around the current one are prepared.
+- **PERF-2 Thumbnails are made in the background as soon as a comic loads,** on by default. [B] Status: #104.
+- **PERF-3 Left out:** the file pre-load buffer for laptop batteries and the tablet arrow-key mode [D: no longer useful].
 
-## 9. Automatic reading
+## 9. Slideshow
 
-- **AUTO-1 An automatic scrolling mode.** Its rate was fixed and, per a review, too fast. [W:C] Key [U]. Status: #108, with an adjustable rate.
+- **AUTO-1 `A` starts a slideshow** that steps like `Space`, every 2 seconds by default; `A` again stops it; number-pad `+` and `-` change the speed. [B] Status: #108.
 
-## 10. Not in the original as far as the sources show
+## 10. Settings
 
-These come only from one unreliable summary and match CDisplay Ex, a later rewrite by another author. They are not part of the clone unless the original's help file confirms them: right-to-left (manga) mode, a magnifier, gamma correction, `F11` full screen, `Ctrl+S` settings, `F6` and `F7` fit keys, `Ctrl+R` rotate.
+- **SET-1 Settings dialog** with pages for sizing, colour, yellow reduction, program settings and mouse, and OK, Cancel, Apply, Default and Help buttons. Default resets every value. [B] Status: #106 (saving) and the issues above (each setting).
+- **SET-2 Every setting is saved between runs,** with the first-run values listed in this spec. [B] Status: #106.
+- **SET-3 Save Page** puts the current page on the clipboard or in an image file whose extension matches its format. [B] Status: #115.
 
-## 11. Open questions to settle from the original program
+## 11. Open questions
 
-- **Q1** Do Left and Right scroll (written sources) or turn pages (project notes and today's app)?
-- **Q2** Which keys open Go To Page, settings, automatic reading, rotate, next files and previous files?
-- **Q3** Default values for every setting, including sizing mode, background colour and page buffer.
-- **Q4** The full popup menu, in order.
-- **Q5** Plain alphabetical order or natural order (`2` before `10`)?
-- **Q6** Is `.sfv` checking real, and what does it show on a mismatch?
-- **Q7** What the Zooming setting and the small cursor do.
-- **Q8** Did the original draw a page counter?
+- **Q1** What the page number overlay showed (page only, or page of total). The clone shows `page / total`.
+- **Q2** What the original showed when a checksum did not match. The clone shows a short notice naming the file (#109).
+- **Q3** The comparison direction of each yellow-reduction threshold. #92 decides it against a test page.
 
-## Sources
+## Written sources
 
-- **A** Readme from the installer, mirrored at <https://support.moonpoint.com/downloads/windows/comics/CDisplay_Comic_Reader_Utility.txt>
-- **B** The author's 2004 feature list, reposted at <https://www.pcreview.co.uk/threads/cdisplay-v1-8-sequential-image-viewer.1973249/>
-- **C** Review, 2011: <https://www.instantfundas.com/2011/09/6-digital-comic-book-readers-or-image.html>
-- **D** A user's settings list: <https://www.retromags.com/forums/topic/2529-recommended-cdisplay-settings/>
-- **E** Download mirror notes: <https://support.moonpoint.com/downloads/windows/comics/CDisplay.php>
-- **F** wikiHow "Use CDisplay", copy at <https://tipsmake.com/how-to-use-cdisplay>
-- **G** Review, 2008: <https://www.ghacks.net/2008/01/28/view-comic-books-with-cdisplay/>
+- **W:A** Readme from the installer, mirrored at <https://support.moonpoint.com/downloads/windows/comics/CDisplay_Comic_Reader_Utility.txt>
+- **W:B** The author's 2004 feature list, reposted at <https://www.pcreview.co.uk/threads/cdisplay-v1-8-sequential-image-viewer.1973249/>
+- **W:C** Review, 2011: <https://www.instantfundas.com/2011/09/6-digital-comic-book-readers-or-image.html>
+- **W:D** A user's settings list: <https://www.retromags.com/forums/topic/2529-recommended-cdisplay-settings/>
+- **W:F** wikiHow "Use CDisplay", copy at <https://tipsmake.com/how-to-use-cdisplay>
+- **W:G** Review, 2008: <https://www.ghacks.net/2008/01/28/view-comic-books-with-cdisplay/>
